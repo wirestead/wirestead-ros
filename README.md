@@ -35,8 +35,10 @@ Wirestead core is expected to be released separately as the ROS package
 
 ## Source workspace
 
-Until the core package is available from the ROS package repository, install
-Wirestead core with plain CMake and then build the ROS package. The manifest
+The core package is available from apt (`ros-jazzy-wirestead`,
+`ros-humble-wirestead`), but `wirestead_ros` has not been released yet, so it
+is built from source. Install Wirestead core with plain CMake and then build
+the ROS package. The manifest
 resolves the released core tag, so a source workspace builds what the ROS
 release describes; CI separately tracks core `main`, which is what catches
 integration regressions before the next tagged release.
@@ -62,9 +64,9 @@ rosdep install --from-paths src/wirestead-ros/wirestead_ros \
 colcon build --base-paths src/wirestead-ros/wirestead_ros --symlink-install
 ```
 
-The `--skip-keys wirestead` exception is temporary. Remove it when Wirestead is
-available through rosdistro. Release manifests must replace `main` with an
-immutable core tag before a public release.
+`--skip-keys wirestead` keeps rosdep from installing the apt core package over
+the one built above. Release manifests must replace `main` with an immutable
+core tag before a public release.
 
 The completed implementation, validation results, and remaining registration
 work are tracked in [Implementation Status](docs/implementation_status.md).
