@@ -1,6 +1,6 @@
 # Implementation Status
 
-Status as of 2026-08-09.
+Status as of 2026-12-20.
 
 ## Completed
 
@@ -64,11 +64,13 @@ Status as of 2026-08-09.
 
 ## Current Source-Workspace Use
 
-Until a released Wirestead core package is available through rosdep, clone
-this repository and import `wirestead_ros.repos`. That manifest follows core
-`main`; install core with plain CMake, skip the unresolved `wirestead` rosdep
-key, and then build `wirestead_ros` with colcon. The exact commands are in the
-repository [README](../README.md#source-workspace).
+The core package is available from apt as `ros-jazzy-wirestead` and
+`ros-humble-wirestead`. The source workspace remains the way to build
+`wirestead_ros`, which has not been released yet: clone this repository and
+import `wirestead_ros.repos`, which pins the latest core tag. Install core with
+plain CMake, skip the `wirestead` rosdep key so rosdep does not also install
+the apt package over it, and then build `wirestead_ros` with colcon. The exact
+commands are in the repository [README](../README.md#source-workspace).
 
 Real device drivers should depend on `wirestead_ros`, link Wirestead directly,
 and publish semantic standard or device-specific ROS messages. An optional raw
@@ -77,23 +79,24 @@ to production driver data paths.
 
 ## Not Yet Included
 
-- rosdistro source entries for `wirestead` and `wirestead_ros`, which are the
-  REP-144 naming review and the prerequisite the next item links to.
-- `ros2-gbp/wirestead-release` and `ros2-gbp/wirestead-ros-release`, requested
-  from the `ros2-gbp` organization rather than created here.
-- Bloom registration and ROS build-farm binary packages.
+- A bloom release of `wirestead_ros`. Its rosdistro source entries exist for
+  Jazzy and Humble, and `ros2-gbp/wirestead_ros-release` exists, but it holds
+  no release yet, so there is no `ros-<distro>-wirestead-ros` package.
+- A Rolling and Lyrical release of the core package. Core v0.10.3 builds on
+  Ubuntu 26.04, which both distributions need.
 - Planned `wirestead_msgs` and `wirestead_bridge` packages.
 
-Steps 1 to 3 of the registration order below are done as of 2026-08-16: the
-core manifest pull request merged as
-[wirestead/wirestead#586](https://github.com/wirestead/wirestead/pull/586),
+Steps 1 to 6 of the registration order below are done. The core manifest pull
+request merged as
+[wirestead/wirestead#586](https://github.com/wirestead/wirestead/pull/586);
 core v0.9.4 was the first release to carry `package.xml`, v0.9.5 the first one
 a build farm can actually build, and v0.9.6 the first one whose Debian is
 discoverable and does not drag `libboost-all-dev` into its runtime
-dependencies. `wirestead_ros.repos` resolves v0.10.3 rather than core `main`.
-CI stays on core `main` on purpose, to keep catching integration regressions
-between releases. What remains is the rosdistro entries, the `ros2-gbp` release repositories,
-and Bloom.
+dependencies. Both `ros2-gbp` release repositories exist, rosdistro lists both
+repositories for Jazzy and Humble, and the core has been bloomed there from
+0.9.6-1 through 0.10.2-1. `wirestead_ros.repos` resolves v0.10.3 rather than
+core `main`. CI stays on core `main` on purpose, to keep catching integration
+regressions between releases. What remains is step 7.
 
 ## Registration Order
 
